@@ -1,0 +1,29 @@
+{
+  "name": "medidor-ia",
+  "productName": "Medidor IA",
+  "version": "1.0.0",
+  "description": "Widget de escritorio con el consumo de Claude, Codex y Antigravity",
+  "private": true,
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "datos": "node scripts/datos.js",
+    "icono": "electron scripts/icono.cjs",
+    "mac": "electron-packager . \"Medidor IA\" --platform=darwin --arch=arm64 --out=dist --overwrite --icon=build/icono.icns --extend-info=build/extra.plist --app-bundle-id=ar.local.medidor-ia --ignore=\"^/(dist|test|scripts|build|docs|README.md|package-lock.json|.gitignore)\" && codesign --force --deep --sign - \"dist/Medidor IA-darwin-arm64/Medidor IA.app\"",
+    "windows": "electron-packager . \"Medidor IA\" --platform=win32 --arch=x64 --out=dist --overwrite --icon=build/icono.ico --ignore=\"^/(dist|test|scripts|build|docs|README.md|package-lock.json|.gitignore)\""
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.3"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matecocidocontortafritas/medidor-ia.git"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

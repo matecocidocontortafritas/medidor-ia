@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Medidor IA</title>
+<link rel="stylesheet" href="widget.css">
+<main id="panel">
+  <div id="lista"></div>
+  <footer>
+    <span id="pie" role="status"></span>
+    <button data-accion="actualizar" title="Actualizar ahora" aria-label="Actualizar ahora"><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.6h-2.6"/></svg></button>
+    <button data-accion="fijar" id="fijar" title="Siempre visible" aria-label="Siempre visible"><svg viewBox="0 0 16 16"><path d="M5.5 2.5h5M6.5 2.5v4L4.5 9h7l-2-2.5v-4M8 9v4.5"/></svg></button>
+    <button data-accion="ocultar" title="Ocultar (volvés desde la barra)" aria-label="Ocultar"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </footer>
+</main>
+<script src="widget.js"></script>
+</html>
