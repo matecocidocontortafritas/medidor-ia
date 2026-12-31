@@ -22,6 +22,8 @@ const CARPETAS = WIN
       path.join(casa, '.npm-global', 'bin'),
       '/usr/bin',
       '/bin',
+      // La app de ChatGPT para Mac trae Codex adentro. Va última: si está instalado aparte, se usa ese.
+      ...(process.platform === 'darwin' ? ['/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin'] : []),
     ];
 
 export const PATH_COMPLETO = [

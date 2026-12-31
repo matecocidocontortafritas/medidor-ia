@@ -8,6 +8,14 @@ import { TokensClaude } from '../src/tokens-claude.js';
 
 const ahora = new Date(2026, 11, 31, 9, 0);
 
+test('Mac: busca Codex dentro de la app de ChatGPT, después de las demás carpetas', async (t) => {
+  const original = Object.getOwnPropertyDescriptor(process, 'platform');
+  t.after(() => Object.defineProperty(process, 'platform', original));
+  Object.defineProperty(process, 'platform', { ...original, value: 'darwin' });
+  const { PATH_COMPLETO } = await import('../src/cli.js?mac');
+  assert.equal(PATH_COMPLETO.split(path.delimiter).at(-1), '/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin');
+});
+
 test('Claude: sesión, semana y semana por modelo', () => {
   const v = leerClaude(
     'Current session: 10% used · resets Dec 31 at 11:40am (America/Buenos_Aires)\nCurrent week (all models): 21% used · resets Jan 5, 2027 at 10pm (America/Buenos_Aires)\nCurrent week (Sonnet only): 0% used\n\n  82%  Start fresh', ahora);

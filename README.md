@@ -29,7 +29,7 @@ Los planes de estas herramientas tienen límites que se reinician cada 5 horas o
 
 ## Antes de instalar
 
-El widget les pregunta los datos a los programas **de terminal**, así que necesitás al menos uno instalado y con la sesión iniciada. Con la app de escritorio o la web solas no alcanza.
+El widget les pregunta los datos a los programas **de terminal**, así que necesitás al menos uno instalado y con la sesión iniciada. Con la app de escritorio o la web solas no alcanza, salvo en Mac con la app de ChatGPT que incluye Codex: el widget lo encuentra ahí.
 
 | Herramienta | Comando | Cómo se instala |
 |---|---|---|
