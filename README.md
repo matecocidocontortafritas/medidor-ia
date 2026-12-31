@@ -104,6 +104,7 @@ No muestra gasto en dinero: son planes de precio fijo. Si tenés créditos carga
 |---|---|
 | No aparece una de las herramientas | Instalá su versión de terminal y tocá actualizar. |
 | Aparece, pero con un error | Abrí ese programa en la terminal y fijate que la sesión siga iniciada. |
+| «Claude no informó los límites esta vez» | Tocá actualizar. Si sigue, corré `claude -p "/usage"` en la terminal: si muestra `Estimated cost` en vez de porcentajes, no está usando tu suscripción. Corré `claude auth login`, entrá con la cuenta que tiene el plan y actualizá. |
 | «Dato de hace…» | Falló la última consulta y ves el dato anterior. Tocá actualizar. |
 | Dejó de funcionar después de actualizar un programa | Pudo cambiar su respuesta. Avisá en [Issues](https://github.com/matecocidocontortafritas/medidor-ia/issues). |
 
