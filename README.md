@@ -29,7 +29,7 @@ Los planes de estas herramientas tienen límites que se reinician cada 5 horas o
 
 ## Antes de instalar
 
-El widget les pregunta los datos a los programas **de terminal**, así que necesitás al menos uno instalado y con la sesión iniciada. Con la app de escritorio o la web solas no alcanza, salvo en Mac con la app de ChatGPT que incluye Codex: el widget lo encuentra ahí.
+El widget les pregunta los datos a los programas **de terminal**, así que necesitás al menos uno instalado y con la sesión iniciada. Con la app de escritorio o la web solas no alcanza, salvo con las que traen Codex adentro, donde el widget lo encuentra solo: la app de ChatGPT en Mac y la app de Codex en Windows.
 
 | Herramienta | Comando | Cómo se instala |
 |---|---|---|
@@ -54,8 +54,8 @@ El widget aparece arriba a la derecha, y su ícono en la barra de menú.
 
 ## Instalar en Windows
 
-> [!WARNING]
-> La versión de Windows todavía no se probó en una PC real. Si la usás, contá cómo te fue en [Issues](https://github.com/matecocidocontortafritas/medidor-ia/issues).
+> [!NOTE]
+> Probado en una PC con Windows 11, con Claude Code, la app de Codex y Antigravity CLI. Falta probar **Abrir al iniciar sesión**. Si algo no te anda, avisá en [Issues](https://github.com/matecocidocontortafritas/medidor-ia/issues).
 
 Para Windows de 64 bits.
 

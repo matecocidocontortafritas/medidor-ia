@@ -1,5 +1,5 @@
 // Ubica y ejecuta las CLIs. Una app abierta desde Finder no hereda el PATH de la terminal.
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -30,6 +30,33 @@ export const PATH_COMPLETO = [
   ...new Set([...(env.PATH ?? '').split(path.delimiter), ...CARPETAS].filter(Boolean)),
 ].join(path.delimiter);
 
+// La app de Codex para Windows (Microsoft Store) trae codex.exe adentro. Su carpeta cambia con cada
+// versión y Windows no deja listarla, así que la ruta se le pregunta al registro.
+const PAQUETES = 'HKCU\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppModel\\Repository\\Packages';
+
+// Claves de la app en la salida de «reg query», de la versión más nueva a la más vieja.
+export function clavesCodex(salida) {
+  return salida
+    .split(/\r?\n/)
+    .filter((l) => /\\OpenAI\.Codex_[\d.]+_[^_\\]*_[^_\\]*_2p2nqsd0c76g0$/.test(l))
+    .sort((a, b) => b.localeCompare(a, 'en', { numeric: true }));
+}
+
+function codexDeLaApp() {
+  const reg = (...args) =>
+    execFileSync(path.join(env.SystemRoot ?? 'C:\\Windows', 'System32', 'reg.exe'), ['query', ...args], {
+      encoding: 'utf8', windowsHide: true, timeout: 5000, stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  try {
+    for (const clave of clavesCodex(reg(PAQUETES, '/f', 'OpenAI.Codex_', '/k'))) {
+      const raiz = reg(clave, '/v', 'PackageRootFolder').match(/REG_SZ\s+(.+?)\r?$/m)?.[1];
+      const ruta = raiz && path.join(raiz, 'app', 'resources', 'codex.exe');
+      if (ruta && fs.existsSync(ruta)) return ruta;
+    }
+  } catch {} // reg termina con error si la app no está instalada
+  return null;
+}
+
 export function buscar(nombre) {
   const extensiones = WIN ? ['.exe', '.cmd'] : [''];
   for (const carpeta of PATH_COMPLETO.split(path.delimiter)) {
@@ -41,7 +68,8 @@ export function buscar(nombre) {
       } catch {}
     }
   }
-  return null;
+  // Va último: si Codex está instalado aparte, se usa ese.
+  return WIN && nombre === 'codex' ? codexDeLaApp() : null;
 }
 
 export function lanzar(nombre, args) {

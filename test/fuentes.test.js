@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { clavesCodex } from '../src/cli.js';
 import { leerAntigravity, leerClaude, leerCodex, leerFecha } from '../src/fuentes.js';
 import { TokensClaude } from '../src/tokens-claude.js';
 
@@ -14,6 +15,17 @@ test('Mac: busca Codex dentro de la app de ChatGPT, después de las demás carpe
   Object.defineProperty(process, 'platform', { ...original, value: 'darwin' });
   const { PATH_COMPLETO } = await import('../src/cli.js?mac');
   assert.equal(PATH_COMPLETO.split(path.delimiter).at(-1), '/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin');
+});
+
+test('Windows: ubica la app de Codex en el registro, primero la versión más nueva', () => {
+  const clave = (paquete) => `HKEY_CURRENT_USER\\Software\\Packages\\${paquete}`;
+  const vieja = clave('OpenAI.Codex_26.999.1.0_x64__2p2nqsd0c76g0');
+  const nueva = clave('OpenAI.Codex_26.1218.14179.0_x64__2p2nqsd0c76g0');
+  const otroPaquete = clave('OpenAI.CodexPrimaryRuntime.v26_26.1.0.0_x64__3k8sg7r9htsxt');
+  const otroEditor = clave('OpenAI.Codex_99.0.0.0_x64__otroeditor');
+  const salida = ['', vieja, nueva, otroPaquete, otroEditor, 'Fin de la búsqueda: 4 coincidencias encontradas.', ''];
+  assert.deepEqual(clavesCodex(salida.join('\r\n')), [nueva, vieja]);
+  assert.deepEqual(clavesCodex(''), []);
 });
 
 test('Claude: sesión, semana y semana por modelo', () => {
