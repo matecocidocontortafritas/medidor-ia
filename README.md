@@ -55,7 +55,7 @@ El widget aparece arriba a la derecha, y su ícono en la barra de menú.
 ## Instalar en Windows
 
 > [!WARNING]
-> En Windows 11 probamos que el widget abre y muestra los límites de Codex con la app de Codex instalada. Falta probar Claude Code y Antigravity. Si los usás, contá cómo te fue en [Issues](https://github.com/matecocidocontortafritas/medidor-ia/issues).
+> En Windows 11 probamos que el widget abre y muestra los límites de Claude Code y los de Codex, con la app de Codex instalada. Falta probar Antigravity. Si lo usás, contá cómo te fue en [Issues](https://github.com/matecocidocontortafritas/medidor-ia/issues).
 
 Para Windows de 64 bits.
 
